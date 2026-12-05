@@ -754,7 +754,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8058927634279923105, guid: fc57c1c9d654b3841b46c2ca1b3d39b8, type: 3}
       propertyPath: nextRoomName
-      value: Freezer
+      value: Meat Room
       objectReference: {fileID: 0}
     - target: {fileID: -8058927634279923105, guid: fc57c1c9d654b3841b46c2ca1b3d39b8, type: 3}
       propertyPath: SpawnFromRoom
@@ -1255,7 +1255,7 @@ GameObject:
   m_Component:
   - component: {fileID: 821806653}
   m_Layer: 0
-  m_Name: Kitchen-Freezer
+  m_Name: Kitchen-Meat Room
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

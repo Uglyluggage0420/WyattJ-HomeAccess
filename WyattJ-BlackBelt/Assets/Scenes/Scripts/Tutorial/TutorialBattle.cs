@@ -31,9 +31,9 @@ public class TutorialBattle : MonoBehaviour
     public Image slashBar;
     public Image slashHitBar;
     public bool burn;
-    public GameObject Attack1;
-    public GameObject Attack2;
-    public GameObject Attack4;
+    public Button Attack1;
+    public Button Attack2;
+    public Button Attack4;
    // public TextMeshProUGUI EnemyMissed;
     public TextMeshProUGUI GodText;
 
@@ -50,6 +50,9 @@ public class TutorialBattle : MonoBehaviour
      //   EnemyMissed.enabled = false;
         slashMinigame.slashMinigame = false;
         fireballMinigame.minigame = false;
+        slash.SetActive(false);
+        fireball.SetActive(false);
+        failedfireball.SetActive(false);
         fireballBar.GetComponent<Image>().enabled = false;
         emptyfireballBar.GetComponent<Image>().enabled = false;
         Scene.EXPbar.fillAmount = PlayerPrefs.GetFloat("EXPBarFill");
@@ -61,6 +64,9 @@ public class TutorialBattle : MonoBehaviour
         tutorialText.enabled = true;
         tutorialText.transform.localPosition = Vector3.zero;
         tutorialText.transform.SetAsLastSibling();
+        Attack1.interactable = false;
+        Attack2.interactable = false;
+        Attack4.interactable = false;
         
 
        
@@ -180,7 +186,24 @@ public class TutorialBattle : MonoBehaviour
                 tutorialText.transform.SetAsLastSibling();
 
             }
-            tutorialCounter++;
+            else if (tutorialCounter == 9)
+            {
+                tutorialText.text = "That's about it. Now test it in battle.";
+                tutorialText.transform.localPosition = new Vector3(0,0,0);
+                tutorialBlocks[8].transform.SetParent(canvas.transform, true);
+                tutorialBackground.SetActive(false);
+                fireballBar.GetComponent<Image>().enabled = false;
+                emptyfireballBar.GetComponent<Image>().enabled = false;
+                slashBar.GetComponent<Image>().enabled = false;
+                emptySlashBar.GetComponent<Image>().enabled = false;
+                slashHitBar.GetComponent<Image>().enabled = false;
+            }
+            else if (tutorialCounter == 10)
+            {
+                tutorialText.text = "Instead of pressing E, just follow my instructions. Press the slash button.";
+                Attack1.interactable = true;
+            }
+                tutorialCounter++;
         }
 
        
@@ -209,31 +232,42 @@ public class TutorialBattle : MonoBehaviour
         fireball.GetComponent<SpriteRenderer>().enabled = false;
     }
 
-
+    public void FirstEnemyTurn()
+    {
+        tutorialText.text = "Now it's the enemy's turn. They will have a base 10% to miss and a 10% chance to hit a crit.";
+        Invoke("FirstEnemyMove", 4.5f);
+    }
     public void EnemyTurn()
     {
-
-       if (burn == true)
-        {
+        tutorialText.text = "You burned the enemy, dealing a bit of damage each turn.";
+        if (burn == true)
+       {
             enemyHealth.EnemyCurrentHealth -= 0.125f;
-        }
+       }
         Invoke("EnemyMove", 3f);
     }
 
     public void EnemyMove()
     {
-        
-            PlayerHealth.TakeDamage(enemyHealth.damage);
+        tutorialText.text = "That was quite a bit of damage. To end the battle, click run.";
+        PlayerHealth.TakeDamage(enemyHealth.damage);
+        Attack4.interactable = true;
         PlayerTurn();
         turn = true;
     }
     public void FirstEnemyMove()
     {
             Debug.Log("Enemy Missed");
+        tutorialText.text = "The enemy missed! Back to your turn.";
+        Invoke("UseFireball", 3.5f);
+    
+    }
 
-
-
-        Invoke("PlayerTurn", 3.5f);
+    public void UseFireball()
+    {
+        tutorialText.text = "Now use fireball";
+        Attack2.interactable = true;
+        Invoke("PlayerTurn", 2.5f);
         turn = true;
     }
 
@@ -241,12 +275,12 @@ public class TutorialBattle : MonoBehaviour
     {
         if (moveName == "slash")
         {
-            Attack1.SetActive(false);
+            Attack1.interactable = false;
             Invoke("SlashMinigameSetup", 0.5f);
         }
         else if (moveName == "fireball")
         {
-            Attack2.SetActive(false);
+            Attack2.interactable = false;
             Invoke("FireballMinigameSetup", 0.5f);
 
        
@@ -257,7 +291,7 @@ public class TutorialBattle : MonoBehaviour
         }
         else if (moveName == "run")
         {
-              
+                tutorialText.enabled = false;
                 ShowText("You Ran Away!", 1f);
                 Debug.Log("You got away");
                 Invoke("RanAwayVisuals", 1);
@@ -275,6 +309,7 @@ public class TutorialBattle : MonoBehaviour
     public void PlayerTurn()
     {
         Debug.Log("Your Turn");
+ 
     }
 
     public void SlashMove()
@@ -284,7 +319,6 @@ public class TutorialBattle : MonoBehaviour
             moveName = "slash";
             MoveSelected();
             turn = false;
-            Attack1.SetActive(false);
         
         
         
@@ -366,9 +400,9 @@ public class TutorialBattle : MonoBehaviour
 
     void FireballMinigameSetup()
     {
-        ShowText("Click Space to Fill the Bar to use Fireball", 3f);
+        tutorialText.text = "Watch the action bar and be ready to mash the spacebar.";
     
-        Invoke("FireballMinigameStart", 3f);
+        Invoke("FireballMinigameStart", 4f);
         
         
 
@@ -378,8 +412,8 @@ public class TutorialBattle : MonoBehaviour
 
     void SlashMinigameSetup()
     {
-        ShowText("Hold Space until the bar fills up to the green box", 3f);
-        Invoke("SlashMinigameStart", 3f);
+        tutorialText.text = "Watch the action bar, and hold space until it fills up to the green box.";
+        Invoke("SlashMinigameStart", 4f);
     }
 
     void SlashMinigameStart()
@@ -400,13 +434,14 @@ public class TutorialBattle : MonoBehaviour
         Invoke("SlashVisuals", 1);
         StartCoroutine("DoDamage", 10);
 
-      
-        ShowText("Slash does a guaranteed 0.5 damage, and has a 10% chance to hit for 0.75 damage.", 4f);
+        tutorialText.enabled = true;
+        tutorialText.text = "Slash is a solid move, dealing 0.5 damage and a 10% to hit for 0.75 instead.";
         Invoke("FirstEnemyTurn", 4.5f);
     }
 
     public void SlashMinigameLost()
     {
+        tutorialText.enabled = false;
         ShowText("You Missed! Try again.", 2f);
         slash.transform.position = new Vector3(-3.5f, -2f, 0f);
         slash.GetComponent<SpriteShapeRenderer>().enabled = true;
@@ -431,13 +466,12 @@ public class TutorialBattle : MonoBehaviour
     public void FireballMinigameDone()
     {
 
-                ShowText("You Burned The Enemy!", 1f);
-                burn = true;
+        burn = true;
            
-            fireball.GetComponent<SpriteRenderer>().enabled = true;
-            Invoke("FireballVisuals", 1);
-            StartCoroutine("DoDamage", 20);
-        ShowText("Fireball does 1 damage, but has a small chance to miss and damage you instead.", 4f);
+        fireball.GetComponent<SpriteRenderer>().enabled = true;
+        Invoke("FireballVisuals", 1);
+        StartCoroutine("DoDamage", 20);
+        tutorialText.text = "Fireball has a chance to damage yourself instead, but you deal 1 damage if you hit.";
 
 
 
