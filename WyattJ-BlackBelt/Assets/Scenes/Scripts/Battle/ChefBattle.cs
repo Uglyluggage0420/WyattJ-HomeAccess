@@ -151,12 +151,13 @@ public class ChefBattle : MonoBehaviour
             else
             {
                 int burnChance = Random.Range(0, 2);
-                if (burnChance == 0)
+                if (burnChance == 1)
                 {
                     PlayerBurned = true;
                 }
                 PlayerHealth.TakeDamage(0.5f);
             }
+           
                 
         }
 
@@ -207,7 +208,7 @@ public class ChefBattle : MonoBehaviour
 
     public void PlayerTurn()
     {
-        if (burn == true)
+        if (PlayerBurned == true)
         {
             PlayerHealth.TakeDamage(0.125f);
         }

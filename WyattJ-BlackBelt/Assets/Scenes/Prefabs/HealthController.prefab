@@ -707,7 +707,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8742542127152530975}
@@ -730,13 +730,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41e3543ca0f8ec54d9c7c25528d42417, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HeartParent:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   maxHealth: 0
   hearts:
   - {fileID: 5000918582277464549}
@@ -745,7 +738,7 @@ MonoBehaviour:
   - {fileID: 4693254357906106016}
   - {fileID: 7532310081593965368}
   - {fileID: 4532463959214991447}
-  defense: 0
+  dodge: 0
 --- !u!1 &7107124188286898989
 GameObject:
   m_ObjectHideFlags: 0
