@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/DeathScreen.unity
     guid: ff23215afff74ae4b9c02bea14f654a9
   - enabled: 1
-    path: Assets/Scenes/RegularBattleScene.unity
+    path: Assets/Scenes/KnightBattleScene.unity
     guid: 5cb326071735dee4487d609f085e527d
   - enabled: 1
     path: Assets/Scenes/Front Entrance.unity
@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Lower Passage.unity
     guid: 3262ebf078dec5348ad74eba4a25c9d0
   - enabled: 1
-    path: Assets/Scenes/TankBattleScene.unity
+    path: Assets/Scenes/SentinelBattleScene.unity
     guid: c9fa93a33bf807f45acb26acdb80fae8
   - enabled: 1
     path: Assets/Scenes/Sentinel Room.unity
@@ -42,7 +42,7 @@ EditorBuildSettings:
     path: Assets/Scenes/KitchenBattleScene.unity
     guid: 9905414b042e4614194bfdc937793e4e
   - enabled: 1
-    path: Assets/Scenes/DamageBattleScene.unity
+    path: Assets/Scenes/DuellistBattleScene.unity
     guid: b981f371dc97c79478e4e02cce80bb93
   - enabled: 1
     path: Assets/Scenes/TutorialBattleScene.unity

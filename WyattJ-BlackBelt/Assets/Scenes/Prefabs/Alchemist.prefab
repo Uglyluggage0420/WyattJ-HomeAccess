@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 7967408799254324909}
   - component: {fileID: 1685176670177854228}
   - component: {fileID: 2930356172689320351}
-  - component: {fileID: 9026897462140798845}
+  - component: {fileID: 8354406268270803974}
   m_Layer: 3
-  m_Name: DamageEnemy
+  m_Name: Alchemist
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.08, y: -2.28, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 0.8}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -103,10 +103,10 @@ MonoBehaviour:
   EnemyMoveSpeed: 3
   MoveTimer: 0
   MoveDelay: 1
-  range: 6
+  range: 8
   EnemyHealth: 0
-  EnemyType: Damage
-  EnemyScene: DamageBattleScene
+  EnemyType: Alchemist
+  EnemyScene: LaboratoryBattleScene
   Player: {fileID: 0}
 --- !u!61 &1685176670177854228
 BoxCollider2D:
@@ -180,32 +180,30 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &9026897462140798845
+--- !u!114 &8354406268270803974
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9007744890229553079}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d32b796fb4fb5304d820c51e174054cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   EnemyHearts:
   - {fileID: 0}
+  - {fileID: 0}
   EnemyCurrentHeart: {fileID: 0}
   EnemyMaxHealth: 1
   EnemyCurrentHealth: 0
   EnemyLives: 0
-  numberOfHearts: 1
-  damage: 1
+  numberOfHearts: 3
+  damage: 1.25
   health: {fileID: 0}
-  EXPgiven: 0.15
-  minGold: 4
-  maxGold: 7
+  EXPgiven: 0.75
+  minGold: 30
+  maxGold: 30
   EXP: {fileID: 0}
   enemyIsChef: 0
-  enemyIsAlchemist: 0
-  enemyIsKing: 0
-  enemyIsWizard: 0

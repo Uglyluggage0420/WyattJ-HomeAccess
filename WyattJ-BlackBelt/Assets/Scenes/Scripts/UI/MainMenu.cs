@@ -9,6 +9,7 @@ public class MainMenu : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        PlayerPrefs.SetInt("gold", 0);
         PlayerPrefs.SetInt("ChefAlive", 1);
         PlayerPrefs.SetFloat("Xpos", -8);
         PlayerPrefs.SetFloat("Ypos", 0);

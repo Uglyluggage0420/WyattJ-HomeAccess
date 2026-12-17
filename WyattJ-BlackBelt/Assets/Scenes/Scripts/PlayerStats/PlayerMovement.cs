@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -11,9 +12,12 @@ public class PlayerMovement : MonoBehaviour
     public Health healing;
     public Image EXPbar;
     public string currentScene;
+    public TextMeshProUGUI gold;
     // Start is called before the first frame update
     void Start()
     {
+        Debug.Log(PlayerPrefs.GetInt("gold"));
+        gold.text = "Gold:" + PlayerPrefs.GetInt("gold");
         if (currentScene == "Courtyard")
         {
             PlayerPrefs.SetString("CurrentCheckpoint", "Courtyard");

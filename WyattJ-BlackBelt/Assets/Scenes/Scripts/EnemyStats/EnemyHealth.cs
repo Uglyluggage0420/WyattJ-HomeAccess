@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -23,6 +22,7 @@ public class EnemyHealth : MonoBehaviour
     public bool enemyIsAlchemist;
     public bool enemyIsKing;
     public bool enemyIsWizard;
+    public int gold;
     // Start is called before the first frame update
     void Start()
     {
@@ -94,6 +94,8 @@ public class EnemyHealth : MonoBehaviour
                 health.Heal(0.25f);
             Debug.Log("You beat the Enemy!");
             EXP.EXPbar.fillAmount += EXPgiven;
+            gold = PlayerPrefs.GetInt("gold", 0);
+            PlayerPrefs.SetInt("gold", gold + Random.Range(minGold, maxGold));
             PlayerPrefs.SetFloat("EXPBarFill", EXP.EXPbar.fillAmount);
             SceneManager.LoadScene(EXP.currentScene);
 

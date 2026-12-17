@@ -508,13 +508,14 @@ MonoBehaviour:
   damage: 0.25
   health: {fileID: 1207977204}
   EXPgiven: 0.1
-  minGold: 0
-  maxGold: 0
+  minGold: 2
+  maxGold: 3
   EXP: {fileID: 208181336}
   enemyIsChef: 0
   enemyIsAlchemist: 0
   enemyIsKing: 0
   enemyIsWizard: 0
+  gold: 0
 --- !u!4 &117096803
 Transform:
   m_ObjectHideFlags: 0

@@ -8,9 +8,12 @@ public class DeathScene : MonoBehaviour
     public Health healthStats;
     public PlayerMovement Scene;
     public CheckpointSetter Checkpoint;
+    public float gold;
     // Start is called before the first frame update
     void Start()
     {
+        gold = PlayerPrefs.GetInt("gold");
+        PlayerPrefs.SetInt("gold", Mathf.RoundToInt(Random.Range(0.75f, 0.85f) * gold));
         PlayerPrefs.SetFloat("Xpos", -8);
         PlayerPrefs.SetFloat("Ypos", 0);
         PlayerPrefs.SetFloat("CurrentHealth", PlayerPrefs.GetInt("PlayerLevel") + 2);

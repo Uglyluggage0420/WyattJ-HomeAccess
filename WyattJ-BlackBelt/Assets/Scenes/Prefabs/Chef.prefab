@@ -1187,7 +1187,7 @@ GameObject:
   - component: {fileID: 2930356172689320351}
   - component: {fileID: 8354406268270803974}
   m_Layer: 3
-  m_Name: ChefEnemy
+  m_Name: Chef
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
